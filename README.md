@@ -19,7 +19,7 @@ EventPass lets users browse upcoming events, search and filter by name, venue, c
 
 ## Tech Stack
 
-- **Backend**: Python 3.12, FastAPI, Motor (async MongoDB driver), PyMongo, PyJWT, bcrypt, Pydantic v2
+- **Backend**: Python 3.12 (tested on 3.12.10, compatible with 3.12.11), FastAPI, Motor (async MongoDB driver), PyMongo, PyJWT, bcrypt, Pydantic v2
 - **Database**: MongoDB
 - **Frontend**: React 18, Vite, Tailwind CSS, HTML5, CSS3
 - **Testing**: Pytest, pytest-asyncio, httpx, mongomock-motor (backend); Vitest, React Testing Library, jsdom (frontend)
