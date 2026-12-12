@@ -1,4 +1,6 @@
-const API_BASE = import.meta.env.VITE_API_URL || "";
+// Strip trailing slashes or an accidental /api suffix so deployed VITE_API_URL never causes //api or /api/api 404s
+const rawBase = (import.meta.env.VITE_API_URL || "").trim().replace(/\/+$/, "");
+const API_BASE = rawBase.endsWith("/api") ? rawBase.slice(0, -4) : rawBase;
 
 async function request(path, { method = "GET", body, token } = {}) {
   const headers = { "Content-Type": "application/json" };
@@ -18,7 +20,10 @@ async function request(path, { method = "GET", body, token } = {}) {
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(data.detail || `Request failed (${response.status})`);
+    const detail = Array.isArray(data.detail)
+      ? data.detail.map((item) => item.msg || JSON.stringify(item)).join(", ")
+      : data.detail;
+    throw new Error(detail || `Request failed (${response.status})`);
   }
   return data;
 }

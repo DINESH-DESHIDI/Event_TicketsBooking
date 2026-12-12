@@ -67,10 +67,11 @@ def create_app() -> FastAPI:
     )
 
     origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
+    allow_all = origins == ["*"]
     app.add_middleware(
         CORSMiddleware,
         allow_origins=origins,
-        allow_credentials=True,
+        allow_credentials=not allow_all,
         allow_methods=["*"],
         allow_headers=["*"],
     )
@@ -79,6 +80,10 @@ def create_app() -> FastAPI:
     app.include_router(auth.router)
     app.include_router(events.router)
     app.include_router(bookings.router)
+
+    @app.get("/", tags=["Health"])
+    async def root():
+        return {"status": "ok", "docs": "/docs"}
 
     @app.get("/api/health", tags=["Health"])
     async def health_check():
