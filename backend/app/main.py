@@ -66,7 +66,9 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
-    origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
+    origins = [
+        o.strip().rstrip("/") for o in settings.cors_origins.split(",") if o.strip()
+    ]
     allow_all = origins == ["*"]
     app.add_middleware(
         CORSMiddleware,
